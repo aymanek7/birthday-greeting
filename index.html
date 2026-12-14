@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيد ميلاد سعيد يا وردتي الجميلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fdf7f4;
+      --bg-rose: #f8e6ea;
+      --rose-deep: #b84a62;
+      --rose-soft: #e39aa8;
+      --gold: #c59b52;
+      --gold-light: #f3e2be;
+      --text-dark: #3a2329;
+      --text-muted: #6e4a53;
+      --card-bg: rgba(255, 252, 250, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cairo', sans-serif;
+      color: var(--text-dark);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(227, 154, 168, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(197, 155, 82, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(184, 74, 98, 0.16), transparent 50%),
+        linear-gradient(160deg, var(--bg-cream) 0%, var(--bg-rose) 100%);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }
+
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 20px;
+      border-radius: 70% 10% 70% 25%;
+      background: linear-gradient(135deg, #f5b7c4, #d46a82);
+      opacity: 0.72;
+      animation: fall linear infinite;
+      box-shadow: 0 2px 6px rgba(184, 74, 98, 0.15);
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.75;
+      }
+      88% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(108vh) translateX(45px) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    /* Envelope Gate */
+    .envelope-screen {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(197, 155, 82, 0.35);
+      border-radius: 28px;
+      padding: 44px 26px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(130, 58, 76, 0.12);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .envelope-screen.hidden {
+      display: none;
+    }
+
+    .envelope-icon {
+      width: 92px;
+      height: 70px;
+      margin: 0 auto 22px;
+      position: relative;
+      background: linear-gradient(145deg, #f9dfe5, #ecc0ca);
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(184, 74, 98, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: floatGentle 3s ease-in-out infinite;
+    }
+
+    .envelope-icon::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      border-left: 44px solid transparent;
+      border-right: 44px solid transparent;
+      border-top: 34px solid rgba(197, 155, 82, 0.45);
+    }
+
+    .heart-seal {
+      position: relative;
+      z-index: 2;
+      margin-top: 10px;
+      font-size: 24px;
+      color: var(--rose-deep);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .gate-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--rose-deep);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .gate-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose-deep), #96364c);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 32px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(184, 74, 98, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(184, 74, 98, 0.38);
+    }
+
+    /* Main Card */
+    .card {
+      display: none;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(197, 155, 82, 0.45);
+      border-radius: 30px;
+      padding: clamp(24px, 5vw, 48px);
+      box-shadow: 0 24px 60px rgba(120, 48, 66, 0.14);
+      animation: fadeUp 0.7s ease forwards;
+    }
+
+    .card.visible {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .top-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, rgba(197, 155, 82, 0.16), rgba(227, 154, 168, 0.24));
+      color: var(--rose-deep);
+      border: 1px solid rgba(197, 155, 82, 0.4);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .header-box {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .main-heading {
+      font-family: 'Amiri', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--rose-deep);
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .divider {
+      width: 120px;
+      height: 2px;
+      margin: 16px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .letter {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.32rem, 3.6vw, 1.62rem);
+      line-height: 2.05;
+      color: var(--text-dark);
+      text-align: justify;
+      text-align-last: right;
+      margin-bottom: 30px;
+    }
+
+    .letter p {
+      margin-bottom: 16px;
+    }
+
+    .highlight {
+      color: var(--rose-deep);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(197, 155, 82, 0.45);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--rose-deep);
+      border: 1.5px solid rgba(184, 74, 98, 0.35);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #fff4f6;
+      border-color: var(--rose-deep);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #3a2329;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 20;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="petals-layer" id="petalsLayer"></div>
+
+  <main class="container">
+    <section class="envelope-screen" id="envelopeScreen">
+      <div class="envelope-icon" id="envelopeTrigger" role="button" tabindex="0" aria-label="فتح الرسالة">
+        <span class="heart-seal">❤</span>
+      </div>
+      <h1 class="gate-title">رسالة خاصة ليوم ميلادك</h1>
+      <p class="gate-subtitle">رسالة مكتوبة من القلب إلى أجمل إنسانة في الكون</p>
+      <button class="btn-primary" id="openBtn">افتحي الرسالة</button>
+    </section>
+
+    <article class="card" id="greetingCard">
+      <div class="header-box">
+        <span class="top-badge">✨ عيد ميلاد سعيد يا وردتي الجميلة ✨</span>
+        <h2 class="main-heading">إلى من تضيء حياتي</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="letter" id="letterText">
+        <p>
+          مرحبًا يا من تجلسين على عرش قلبي، مرحبًا يا <span class="highlight">وردتي الجميلة</span>. يا من أخذتِ عقلي وقلبي معًا، يا من جعلتني أشعر بوجودي. يا أجمل إنسانة في الكون، يا من تشبهين القمر في جماله؛ اليوم هو أجمل يوم في العالم، يوم وُلدتِ فيه، يوم قدّر الله فيه مجيئكِ لتكوني حياةً لشخصٍ آخر يحيى من جديد حين يراكِ.
+        </p>
+        <p>
+          أنتِ حياتي وكل شيء في دنيتي، وأنا سعيدٌ جدًا بهذا اليوم، وأقول لكِ: <span class="highlight">عيد ميلاد سعيد يا وردتي الجميلة</span>، أتمنى لكِ كل الخير كما أتيتِ إلى حياتي بالخير عندما أصبحتِ فيها، وأتمنى لكِ سعادة في حياتكِ وأن يرزقكِ الله بما تريدين يا وردتي الجميلة، وأن يُبقي لكِ من تحبين بجانبكِ يا وردتي الجميلة.
+        </p>
+        <p style="text-align: center; text-align-last: center; margin-top: 20px;">
+          <span class="highlight">أحبك وحبي لكِ ليس له نهاية.</span>
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="btn-secondary" id="celebrateBtn">🎉 نثر ورود واحتفال</button>
+        <button class="btn-secondary" id="copyBtn">📋 نسخ الرسالة</button>
+      </div>
+    </article>
+  </main>
+
+  <div class="toast" id="toast">تم نسخ الرسالة بنجاح</div>
+
+  <script>
+    const petalsLayer = document.getElementById('petalsLayer');
+    const envelopeScreen = document.getElementById('envelopeScreen');
+    const greetingCard = document.getElementById('greetingCard');
+    const openBtn = document.getElementById('openBtn');
+    const envelopeTrigger = document.getElementById('envelopeTrigger');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const toast = document.getElementById('toast');
+
+    function spawnPetals(count = 22) {
+      for (let i = 0; i < count; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        const left = Math.random() * 100;
+        const duration = 6 + Math.random() * 7;
+        const delay = Math.random() * 4;
+        const scale = 0.7 + Math.random() * 0.75;
+
+        petal.style.left = `${left}%`;
+        petal.style.animationDuration = `${duration}s`;
+        petal.style.animationDelay = `${delay}s`;
+        petal.style.transform = `scale(${scale})`;
+
+        petalsLayer.appendChild(petal);
+
+        setTimeout(() => {
+          petal.remove();
+        }, (duration + delay) * 1000);
+      }
+    }
+
+    function openGreeting() {
+      envelopeScreen.classList.add('hidden');
+      greetingCard.classList.add('visible');
+      spawnPetals(30);
+    }
+
+    openBtn.addEventListener('click', openGreeting);
+    envelopeTrigger.addEventListener('click', openGreeting);
+    envelopeTrigger.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openGreeting();
+    });
+
+    celebrateBtn.addEventListener('click', () => {
+      spawnPetals(28);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = `مرحبًا يا من تجلسين على عرش قلبي، مرحبًا يا وردتي الجميلة. يا من أخذتِ عقلي وقلبي معًا، يا من جعلتني أشعر بوجودي. يا أجمل إنسانة في الكون، يا من تشبهين القمر في جماله؛ اليوم هو أجمل يوم في العالم، يوم وُلدتِ فيه، يوم قدّر الله فيه مجيئكِ لتكوني حياةً لشخصٍ آخر يحيى من جديد حين يراكِ. أنتِ حياتي وكل شيء في دنيتي، وأنا سعيدٌ جدًا بهذا اليوم، وأقول لكِ: عيد ميلاد سعيد يا وردتي الجميلة، أتمنى لكِ كل الخير كما أتيتِ إلى حياتي بالخير عندما أصبحتِ فيها، وأتمنى لكِ سعادة في حياتكِ وأن يرزقكِ الله بما تريدين يا وردتي الجميلة، وأن يُبقي لكِ من تحبين بجانبكِ يا وردتي الجميلة. أحبك وحبي لكِ ليس له نهاية.`;
+      try {
+        await navigator.clipboard.writeText(text);
+        toast.textContent = 'تم نسخ الرسالة بنجاح';
+      } catch {
+        toast.textContent = 'يمكنك تحديد النص ونسخه مباشرة';
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    });
+
+    spawnPetals(16);
+    setInterval(() => spawnPetals(8), 4500);
+  </script>
+</body>
+</html>
